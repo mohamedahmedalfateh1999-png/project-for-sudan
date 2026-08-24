@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حقيبتك | Silva Store - سيلفا استور</title>
+  <meta name="description" content="راجع سلة مشترياتك من العطور العالمية وأكمل بيانات الشحن والدفع بسهولة وأمان في سيلفا استور.">
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>">
+</head>
+<body>
+
+  <!-- =========================================================================
+       Header & Navigation Bar
+       ========================================================================= -->
+  <header class="header">
+    <div class="container header-container">
+      <!-- Brand Logo -->
+      <a href="index.html" class="brand-logo" aria-label="سيلفا استور - الصفحة الرئيسية">
+        <div class="logo-symbol">S</div>
+        <div class="brand-text">
+          <span class="brand-name-en">SILVA STORE</span>
+          <span class="brand-name-ar">سيلفا استور للعطور</span>
+        </div>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav class="nav-menu" id="nav-menu">
+        <a href="index.html" class="nav-link">الرئيسية</a>
+        <a href="shop.html" class="nav-link">تسوق من هنا</a>
+        <a href="cart.html" class="nav-link active">حقيبتك</a>
+      </nav>
+
+      <!-- Header Actions -->
+      <div class="header-actions">
+        <a href="cart.html" class="cart-icon-btn" aria-label="حقيبة التسوق">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-badge" id="header-cart-badge">0</span>
+        </a>
+
+        <!-- Mobile Menu Hamburger -->
+        <button type="button" class="mobile-toggle" aria-label="فتح القائمة">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       Cart Page Banner
+       ========================================================================= -->
+  <section class="page-header-banner">
+    <div class="container">
+      <span class="section-subtitle">إتمام الطلب والتسليم</span>
+      <h1>حقيبتك</h1>
+      <p>
+        راجع اختياراتك من العطور العالمية، حدد طريقة الشحن والدفع، وسنتولى تجهيز شحنتك الملكية.
+      </p>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       Main Cart Section (Items + Sidebar Checkout)
+       ========================================================================= -->
+  <main class="cart-page-section">
+    <div class="container">
+      <div class="cart-layout">
+        
+        <!-- Left Side (Cart Items List) -->
+        <div class="cart-items-box">
+          <div class="cart-items-header">
+            <h2>العطور المختارة في حقيبتك</h2>
+            <button type="button" class="btn-clear-cart" id="btn-clear-all-cart">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="3 6 5 6 21 6"></polyline>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+              </svg>
+              إفراغ الحقيبة
+            </button>
+          </div>
+
+          <!-- Dynamic Container for Cart Items -->
+          <div id="cart-items-container">
+            <!-- Rendered via js/script.js -->
+          </div>
+        </div>
+
+        <!-- Right Side (Summary + Shipping & Payment Form) -->
+        <div class="cart-sidebar">
+          
+          <!-- Order Summary Card -->
+          <div class="order-summary-box">
+            <h3 class="summary-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+                <polyline points="10 9 9 9 8 9"></polyline>
+              </svg>
+              ملخص الطلب
+            </h3>
+
+            <!-- Coupon Input -->
+            <div class="coupon-box">
+              <input type="text" id="coupon-code-input" placeholder="كود الخصم (مثال: SILVA10)">
+              <button type="button" class="btn btn-dark btn-sm" id="apply-coupon-btn">تطبيق</button>
+            </div>
+
+            <!-- Financial Calculations -->
+            <div class="summary-row">
+              <span>المجموع الفرعي:</span>
+              <span id="summary-subtotal">0 ر.س</span>
+            </div>
+
+            <div class="summary-row">
+              <span>تكلفة الشحن:</span>
+              <span id="summary-shipping">25 ر.س</span>
+            </div>
+
+            <div class="summary-row discount-row" id="summary-discount-row" style="display: none;">
+              <span>الخصم المطبق:</span>
+              <span id="summary-discount">- 0 ر.س</span>
+            </div>
+
+            <div class="summary-divider"></div>
+
+            <div class="summary-total">
+              <span>الإجمالي النهائي:</span>
+              <span class="total-price" id="summary-final-total">0 ر.س</span>
+            </div>
+          </div>
+
+          <!-- Customer Data & Checkout Form -->
+          <div class="checkout-form-box">
+            <h3 class="checkout-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M12 8v4"></path>
+                <path d="M12 16h.01"></path>
+              </svg>
+              بيانات الشحن والعميل
+            </h3>
+
+            <form id="checkout-order-form">
+              <div class="form-group">
+                <label for="cust-name">الاسم الكامل *</label>
+                <input type="text" id="cust-name" placeholder="أدخل اسمك الكريم" required>
+              </div>
+
+              <div class="form-group-grid">
+                <div class="form-group">
+                  <label for="cust-phone">رقم الهاتف الجوال *</label>
+                  <input type="tel" id="cust-phone" placeholder="05xxxxxxxx" required>
+                </div>
+                <div class="form-group">
+                  <label for="cust-email">البريد الإلكتروني</label>
+                  <input type="email" id="cust-email" placeholder="example@email.com">
+                </div>
+              </div>
+
+              <div class="form-group-grid">
+                <div class="form-group">
+                  <label for="cust-city">المدينة *</label>
+                  <input type="text" id="cust-city" placeholder="الرياض، جدة، الدمام..." required>
+                </div>
+                <div class="form-group">
+                  <label for="cust-postal">الرمز البريدي</label>
+                  <input type="text" id="cust-postal" placeholder="12345">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="cust-address">العنوان بالتفصيل (الحي، الشارع، المبنى) *</label>
+                <textarea id="cust-address" rows="2" placeholder="اكتب وصف العنوان بدقة لتسهيل التوصيل..." required></textarea>
+              </div>
+
+              <!-- Shipping Method Options -->
+              <h4 class="options-group-title">خيارات الشحن</h4>
+              
+              <label class="custom-radio-option shipping-option-card selected">
+                <div class="radio-left">
+                  <input type="radio" name="shipping_method" value="standard" checked style="display: none;">
+                  <div class="radio-circle"></div>
+                  <div class="radio-label-text">
+                    <h5>شحن عادي متميز</h5>
+                    <p>توصيل خلال 2 - 4 أيام عمل (مجاني فوق 500 ر.س)</p>
+                  </div>
+                </div>
+                <span class="radio-price-tag">25 ر.س</span>
+              </label>
+
+              <label class="custom-radio-option shipping-option-card">
+                <div class="radio-left">
+                  <input type="radio" name="shipping_method" value="express" style="display: none;">
+                  <div class="radio-circle"></div>
+                  <div class="radio-label-text">
+                    <h5>شحن سريع VIP</h5>
+                    <p>توصيل أولوية خلال 24 - 48 ساعة</p>
+                  </div>
+                </div>
+                <span class="radio-price-tag">45 ر.س</span>
+              </label>
+
+              <!-- Payment Method Options -->
+              <h4 class="options-group-title">طريقة الدفع (واجهة تجريبية)</h4>
+
+              <label class="custom-radio-option payment-option-card selected">
+                <div class="radio-left">
+                  <input type="radio" name="payment_method" value="cod" checked style="display: none;">
+                  <div class="radio-circle"></div>
+                  <div class="radio-label-text">
+                    <h5>الدفع عند الاستلام (COD)</h5>
+                    <p>ادفع نقدًا أو بالبطاقة عند وصول المندوب</p>
+                  </div>
+                </div>
+                <span>💵</span>
+              </label>
+
+              <label class="custom-radio-option payment-option-card">
+                <div class="radio-left">
+                  <input type="radio" name="payment_method" value="card" style="display: none;">
+                  <div class="radio-circle"></div>
+                  <div class="radio-label-text">
+                    <h5>بطاقة ائتمانية / مدى (تجريبي)</h5>
+                    <p>Visa, MasterCard, Mada</p>
+                  </div>
+                </div>
+                <span>💳</span>
+              </label>
+
+              <label class="custom-radio-option payment-option-card">
+                <div class="radio-left">
+                  <input type="radio" name="payment_method" value="applepay" style="display: none;">
+                  <div class="radio-circle"></div>
+                  <div class="radio-label-text">
+                    <h5>Apple Pay (تجريبي)</h5>
+                    <p>دفع آمن وفوري بنقرة واحدة</p>
+                  </div>
+                </div>
+                <span>🍏</span>
+              </label>
+
+              <!-- Front-End Simulation Notice -->
+              <div class="demo-disclaimer-notice">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="8" x2="12" y2="12"></line>
+                  <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                <span><strong>تنبيه:</strong> هذا المتجر يعمل بواجهة أمامية (Front-End) لأغراض العرض والتجربة. لا يتم إجراء سحب أموال أو خصم بنكي حقيقي.</span>
+              </div>
+
+              <!-- Submit Button -->
+              <button type="submit" id="btn-submit-order" class="btn btn-gold btn-block" style="padding: 1rem; font-size: 1.1rem; margin-top: 1rem;">
+                إتمام الطلب وتأكيد الشحن
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- =========================================================================
+       Order Success Modal Dialog
+       ========================================================================= -->
+  <div class="modal-backdrop" id="order-success-modal">
+    <div class="order-success-card">
+      <div class="success-icon-badge">✓</div>
+      <h3>تم استلام طلبك بنجاح!</h3>
+      <p>
+        شكرًا لاختيارك <strong style="color: var(--gold-dark);">Silva Store</strong> يا <span id="success-cust-name">عزيزنا العميل</span>. تم تسجيل طلبك وسيتواصل معك فريقنا لتأكيد موعد التوصيل.
+      </p>
+      
+      <div class="order-number-box">
+        <span>رقم الطلب المرجعي:</span>
+        <strong id="mock-order-id">SLV-2026-00000</strong>
+      </div>
+
+      <button type="button" class="btn btn-gold btn-block" onclick="closeSuccessModal()">
+        العودة إلى الصفحة الرئيسية
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       Footer
+       ========================================================================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand Info -->
+        <div class="footer-brand-col">
+          <a href="index.html" class="brand-logo">
+            <div class="logo-symbol">S</div>
+            <div class="brand-text">
+              <span class="brand-name-en">SILVA STORE</span>
+              <span class="brand-name-ar">سيلفا استور للعطور</span>
+            </div>
+          </a>
+          <p class="footer-about-text">
+            وجهتك الأولى في الشرق الأوسط لاقتناء أفخم العطور العالمية والنيش النادرة. نضمن لك تجربة تسوق راقية وأصالة لا تضاهى.
+          </p>
+          <div class="social-links">
+            <a href="#" class="social-btn" aria-label="Twitter / X">𝕏</a>
+            <a href="#" class="social-btn" aria-label="Instagram">📸</a>
+            <a href="#" class="social-btn" aria-label="Snapchat">👻</a>
+            <a href="#" class="social-btn" aria-label="TikTok">🎵</a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-col">
+          <h4 class="footer-col-title">روابط سريعة</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="shop.html">تسوق من هنا</a></li>
+            <li><a href="cart.html">حقيبة التسوق</a></li>
+            <li><a href="index.html#importance">أهمية العطور</a></li>
+          </ul>
+        </div>
+
+        <!-- Categories -->
+        <div class="footer-col">
+          <h4 class="footer-col-title">التصنيفات</h4>
+          <ul class="footer-links">
+            <li><a href="shop.html">عطور رجالية</a></li>
+            <li><a href="shop.html">عطور نسائية</a></li>
+            <li><a href="shop.html">عطور للجنسين</a></li>
+            <li><a href="shop.html">عطور فاخرة ونيش</a></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="footer-col footer-newsletter">
+          <h4 class="footer-col-title">النشرة البريدية</h4>
+          <p>اشترك ليصلك جديد إصدارات العطور العالمية والعروض الحصرية أولاً بأول.</p>
+          <form class="newsletter-form" onsubmit="event.preventDefault(); showToast('شكرًا لاشتراكك في نشرة سيلفا استور!'); this.reset();">
+            <input type="email" placeholder="بريدك الإلكتروني..." required>
+            <button type="submit" class="btn btn-gold btn-sm">اشتراك</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Silva Store | سيلفا استور. جميع الحقوق محفوظة.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/script.js"></script>
+</body>
+</html>

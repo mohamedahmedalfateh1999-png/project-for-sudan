@@ -1,0 +1,875 @@
+/* ==========================================================================
+   المنصة الوطنية لتتبع وربط المنتجات الزراعية
+   National Agricultural Platform - Main CSS (Arabic RTL)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@300;400;500;700;800&display=swap');
+
+:root {
+    --primary: #0d5c3a;
+    --primary-hover: #09472c;
+    --emerald: #10b981;
+    --emerald-dark: #059669;
+    --emerald-light: #ecfdf5;
+    --gold: #d97706;
+    --gold-light: #fffbeb;
+    --dark: #0f172a;
+    --slate: #1e293b;
+    --muted: #64748b;
+    --light-bg: #f8fafc;
+    --border: #e2e8f0;
+    --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.03);
+    --hover-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--light-bg);
+    color: var(--dark);
+    direction: rtl;
+    text-align: right;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6, .font-heading {
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+}
+
+/* ==========================================================================
+   Header & Topbar
+   ========================================================================== */
+.top-gov-bar {
+    background: #083b25;
+    color: #e2e8f0;
+    font-size: 0.85rem;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.top-gov-bar a {
+    color: #cbd5e1;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.top-gov-bar a:hover {
+    color: #ffffff;
+}
+
+.role-switcher-badge {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+    font-size: 0.8rem;
+    padding: 3px 10px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.role-switcher-badge:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.navbar-agri {
+    background: #ffffff;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    padding: 12px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+}
+
+.brand-logo-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.brand-icon-box {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, var(--emerald), var(--primary));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+    box-shadow: 0 4px 12px rgba(13, 92, 58, 0.25);
+}
+
+.brand-text h1 {
+    font-size: 1.15rem;
+    color: var(--primary);
+    margin: 0;
+    line-height: 1.2;
+}
+
+.brand-text span {
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-weight: 500;
+}
+
+.nav-link-agri {
+    font-weight: 600;
+    color: #334155;
+    padding: 8px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.nav-link-agri:hover, .nav-link-agri.active {
+    color: var(--primary);
+    background-color: var(--emerald-light);
+}
+
+.btn-agri-primary {
+    background: linear-gradient(135deg, var(--emerald), var(--primary));
+    color: #ffffff !important;
+    font-weight: 600;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+    transition: all 0.25s ease;
+}
+
+.btn-agri-primary:hover {
+    background: linear-gradient(135deg, var(--emerald-dark), var(--primary-hover));
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(16, 185, 129, 0.35);
+}
+
+.btn-agri-outline {
+    border: 2px solid var(--emerald);
+    color: var(--primary) !important;
+    background: transparent;
+    font-weight: 600;
+    padding: 7px 16px;
+    border-radius: 8px;
+    transition: all 0.25s ease;
+}
+
+.btn-agri-outline:hover {
+    background: var(--emerald-light);
+    color: var(--primary-hover) !important;
+}
+
+/* ==========================================================================
+   Hero Section
+   ========================================================================== */
+.hero-section {
+    position: relative;
+    background: linear-gradient(135deg, #073b24 0%, #0d5c3a 60%, #15803d 100%);
+    color: white;
+    padding: 70px 0 90px;
+    overflow: hidden;
+}
+
+.hero-pattern {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+    background-size: 24px 24px;
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    margin-bottom: 20px;
+    backdrop-filter: blur(5px);
+}
+
+.hero-title {
+    font-size: 2.8rem;
+    font-weight: 800;
+    line-height: 1.25;
+    margin-bottom: 20px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    color: #d1fae5;
+    margin-bottom: 35px;
+    max-width: 650px;
+    font-weight: 400;
+}
+
+.hero-search-box {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+}
+
+.search-input-group {
+    flex: 2;
+    min-width: 220px;
+    position: relative;
+}
+
+.search-input-group i {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+}
+
+.search-input-group input, .search-select-group select {
+    width: 100%;
+    padding: 12px 38px 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+    font-family: inherit;
+}
+
+.search-input-group input:focus, .search-select-group select:focus {
+    border-color: var(--emerald);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+}
+
+.search-select-group {
+    flex: 1;
+    min-width: 150px;
+}
+
+/* ==========================================================================
+   Live Statistics Banner
+   ========================================================================== */
+.stats-banner-container {
+    margin-top: -45px;
+    position: relative;
+    z-index: 10;
+}
+
+.stats-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 22px 18px;
+    box-shadow: var(--card-shadow);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.stats-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--hover-shadow);
+}
+
+.stats-icon-wrapper {
+    width: 54px;
+    height: 54px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+}
+
+.stats-icon-green { background: #dcfce7; color: #15803d; }
+.stats-icon-blue { background: #e0f2fe; color: #0369a1; }
+.stats-icon-amber { background: #fef3c7; color: #b45309; }
+.stats-icon-purple { background: #f3e8ff; color: #7e22ce; }
+.stats-icon-emerald { background: #ccfbf1; color: #0f766e; }
+
+.stats-value {
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: var(--dark);
+    line-height: 1.1;
+    font-family: 'Cairo', sans-serif;
+}
+
+.stats-label {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 2px;
+}
+
+/* ==========================================================================
+   Commodity Ticker Bar
+   ========================================================================== */
+.ticker-bar {
+    background: #0f172a;
+    color: #ffffff;
+    padding: 10px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ticker-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 20px;
+    font-size: 0.9rem;
+}
+
+.ticker-price {
+    font-weight: 700;
+    color: #38bdf8;
+}
+
+.ticker-up { color: #4ade80; }
+.ticker-down { color: #f87171; }
+.ticker-stable { color: #94a3b8; }
+
+/* ==========================================================================
+   Product Cards & Market
+   ========================================================================== */
+.product-card {
+    background: #ffffff;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--hover-shadow);
+    border-color: #cbd5e1;
+}
+
+.product-img-wrapper {
+    position: relative;
+    height: 190px;
+    overflow: hidden;
+    background: #f1f5f9;
+}
+
+.product-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.product-card:hover .product-img-wrapper img {
+    transform: scale(1.06);
+}
+
+.quality-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.quality-export {
+    background: rgba(217, 119, 6, 0.95);
+    color: #ffffff;
+}
+
+.quality-grade-a {
+    background: rgba(16, 185, 129, 0.95);
+    color: #ffffff;
+}
+
+.quality-local {
+    background: rgba(2, 132, 199, 0.95);
+    color: #ffffff;
+}
+
+.status-badge-approved {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: rgba(22, 101, 52, 0.9);
+    color: white;
+    font-size: 0.72rem;
+    padding: 3px 8px;
+    border-radius: 12px;
+}
+
+.product-body {
+    padding: 16px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-category-tag {
+    font-size: 0.75rem;
+    color: var(--emerald-dark);
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.product-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 8px;
+    line-height: 1.35;
+}
+
+.product-company {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.product-pricing-box {
+    background: #f8fafc;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 14px;
+    border: 1px solid #f1f5f9;
+}
+
+.price-main {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--primary);
+    font-family: 'Cairo', sans-serif;
+}
+
+.price-unit {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-weight: normal;
+}
+
+.ref-price-tag {
+    font-size: 0.75rem;
+    color: var(--muted);
+}
+
+.stock-indicator {
+    margin-bottom: 14px;
+}
+
+.stock-progress-bar {
+    height: 6px;
+    background: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 4px;
+}
+
+.stock-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--emerald), var(--primary));
+    border-radius: 10px;
+}
+
+.product-footer-actions {
+    margin-top: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+/* ==========================================================================
+   Filter Panel
+   ========================================================================== */
+.filter-panel-card {
+    background: #ffffff;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    padding: 20px;
+    box-shadow: var(--card-shadow);
+}
+
+.filter-heading {
+    font-size: 1.05rem;
+    font-weight: 700;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #f1f5f9;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.filter-group {
+    margin-bottom: 16px;
+}
+
+.filter-group label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 6px;
+    display: block;
+}
+
+/* ==========================================================================
+   Leaflet Map Styling
+   ========================================================================== */
+.map-container-box {
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    border: 1px solid var(--border);
+    position: relative;
+}
+
+#national-agri-map {
+    height: 580px;
+    width: 100%;
+    z-index: 1;
+}
+
+.custom-map-marker {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    border: 2px solid white;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.custom-map-marker:hover {
+    transform: scale(1.15);
+}
+
+.marker-farm {
+    background: #10b981;
+}
+
+.marker-warehouse {
+    background: #0284c7;
+}
+
+.agri-map-popup .popup-header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+}
+
+.agri-map-popup .popup-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin: 0;
+    color: var(--dark);
+}
+
+.agri-map-popup .popup-subtitle {
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+.popup-sec-title {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #334155;
+    margin-top: 8px;
+    margin-bottom: 4px;
+}
+
+.popup-product-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 3px 0;
+    font-size: 0.8rem;
+    border-bottom: 1px dashed #f1f5f9;
+}
+
+/* ==========================================================================
+   Dashboard Sidebar & Layout
+   ========================================================================== */
+.dashboard-wrapper {
+    display: flex;
+    min-height: calc(100vh - 120px);
+}
+
+.dashboard-sidebar {
+    width: 260px;
+    background: #0f172a;
+    color: #ffffff;
+    padding: 24px 14px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-user-card {
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sidebar-user-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: var(--emerald);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: white;
+}
+
+.sidebar-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sidebar-menu-item a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 14px;
+    color: #94a3b8;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: 500;
+    font-size: 0.92rem;
+    transition: all 0.2s;
+}
+
+.sidebar-menu-item a:hover, .sidebar-menu-item.active a {
+    color: #ffffff;
+    background: rgba(16, 185, 129, 0.18);
+    font-weight: 700;
+}
+
+.sidebar-menu-item.active a i {
+    color: var(--emerald);
+}
+
+.dashboard-content {
+    flex: 1;
+    padding: 28px;
+    background: #f8fafc;
+    overflow-y: auto;
+}
+
+/* ==========================================================================
+   Alerts & Notifications Box
+   ========================================================================== */
+.alert-shortage-banner {
+    background: linear-gradient(135deg, #fff1f2, #ffe4e6);
+    border: 1px solid #fecdd3;
+    border-right: 5px solid #e11d48;
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.alert-shortage-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #9f1239;
+    margin-bottom: 2px;
+}
+
+/* ==========================================================================
+   Data Tables & Badges
+   ========================================================================== */
+.agri-table-card {
+    background: #ffffff;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+}
+
+.agri-table {
+    width: 100%;
+    margin-bottom: 0;
+    border-collapse: collapse;
+}
+
+.agri-table th {
+    background: #f8fafc;
+    color: #475569;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 14px 16px;
+    border-bottom: 2px solid var(--border);
+}
+
+.agri-table td {
+    padding: 14px 16px;
+    vertical-align: middle;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 0.9rem;
+}
+
+.agri-table tbody tr:hover {
+    background-color: #fbfdff;
+}
+
+/* ==========================================================================
+   Modal Dialogs & Print Layout
+   ========================================================================== */
+.custom-modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 1050;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.custom-modal-backdrop.active {
+    display: flex;
+}
+
+.custom-modal-content {
+    background: #ffffff;
+    border-radius: 20px;
+    max-width: 650px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    animation: modalFadeIn 0.25s ease-out;
+}
+
+@keyframes modalFadeIn {
+    from { opacity: 0; transform: scale(0.95) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal-header-custom {
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.modal-body-custom {
+    padding: 24px;
+}
+
+.modal-footer-custom {
+    padding: 16px 24px;
+    border-top: 1px solid var(--border);
+    background: #f8fafc;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    border-radius: 0 0 20px 20px;
+}
+
+/* Print Styles for PDF Export */
+@media print {
+    .top-gov-bar, .navbar-agri, .dashboard-sidebar, .btn, .no-print {
+        display: none !important;
+    }
+
+    body, .dashboard-content, .agri-table-card {
+        background: #ffffff !important;
+        color: #000000 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+    }
+
+    .print-header {
+        display: block !important;
+        text-align: center;
+        margin-bottom: 30px;
+        border-bottom: 2px solid #000;
+        padding-bottom: 15px;
+    }
+}
+
+/* ==========================================================================
+   Responsive Adaptations
+   ========================================================================== */
+@media (max-width: 992px) {
+    .dashboard-wrapper {
+        flex-direction: column;
+    }
+
+    .dashboard-sidebar {
+        width: 100%;
+        padding: 14px;
+    }
+
+    .sidebar-menu {
+        flex-direction: row;
+        overflow-x: auto;
+    }
+
+    .sidebar-menu-item a {
+        white-space: nowrap;
+    }
+
+    .hero-title {
+        font-size: 2.1rem;
+    }
+}

@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المنصة الوطنية لتتبع وربط المنتجات الزراعية</title>
+    
+    <!-- Bootstrap 5 RTL CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css">
+    
+    <!-- FontAwesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Leaflet.js CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    
+    <!-- Custom Platform CSS -->
+    <link rel="stylesheet" href="css/platform.css">
+</head>
+<body>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="position-fixed bottom-0 end-0 p-3" style="z-index: 2000;"></div>
+
+    <!-- Top Government Bar -->
+    <div class="top-gov-bar">
+        <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div class="d-flex align-items-center gap-3">
+                <span><i class="fa-solid fa-landmark-flag me-1"></i> وزارة الزراعة والموارد الطبيعية</span>
+                <span class="d-none d-md-inline">|</span>
+                <span class="d-none d-md-inline"><i class="fa-regular fa-calendar-check me-1"></i> النظام الوطني الموحد لتتبع سلاسل الإمداد الزراعي</span>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <!-- Notifications Dropdown -->
+                <div class="dropdown">
+                    <button class="btn btn-sm text-white position-relative p-0" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fa-regular fa-bell fa-lg"></i>
+                        <span id="notif-badge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="display:none; font-size:0.65rem;">0</span>
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-end shadow-lg p-0" style="width: 320px; border-radius: 12px;" dir="rtl">
+                        <div class="p-2 bg-light border-bottom fw-bold small text-dark d-flex justify-content-between">
+                            <span><i class="fa-solid fa-bell me-1"></i> التنبيهات والإشعارات</span>
+                            <span class="badge bg-success">مباشر</span>
+                        </div>
+                        <div id="notif-list-dropdown" style="max-height: 280px; overflow-y: auto;">
+                            <!-- Injected by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fast Role Switcher -->
+                <div class="dropdown">
+                    <button class="role-switcher-badge dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fa-solid fa-user-shield me-1"></i> <span id="role-switcher-btn">مشرف وزارة الزراعة</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end shadow" dir="rtl">
+                        <li><h6 class="dropdown-header small">تبديل الحساب / الصلاحية للتجربة:</h6></li>
+                        <li><a class="dropdown-item" href="#" onclick="window.agriApp.switchUserRole('ministry_admin')"><i class="fa-solid fa-shield-halved text-success me-2"></i> مشرف وزارة الزراعة</a></li>
+                        <li><a class="dropdown-item" href="#" onclick="window.agriApp.switchUserRole('company')"><i class="fa-solid fa-building text-primary me-2"></i> شركة الرواد الزراعية (مورد)</a></li>
+                        <li><a class="dropdown-item" href="#" onclick="window.agriApp.switchUserRole('farm_owner')"><i class="fa-solid fa-tractor text-warning me-2"></i> مزارع وادي النيل (مزرعة)</a></li>
+                        <li><a class="dropdown-item" href="#" onclick="window.agriApp.switchUserRole('buyer')"><i class="fa-solid fa-bag-shopping text-info me-2"></i> مشتري تجاري / مستهلك عام</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Header -->
+    <nav class="navbar navbar-expand-lg navbar-agri">
+        <div class="container">
+            <a class="brand-logo-container" href="#" data-nav="home">
+                <div class="brand-icon-box">
+                    <i class="fa-solid fa-seedling"></i>
+                </div>
+                <div class="brand-text">
+                    <h1>المنصة الوطنية لتتبع وربط المنتجات الزراعية</h1>
+                    <span>نظام وطني موحد لإدارة الإنتاج والمخزون والأسعار والجودة</span>
+                </div>
+            </a>
+
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+                <i class="fa-solid fa-bars fa-lg text-success"></i>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-1">
+                    <li class="nav-item">
+                        <a class="nav-link-agri active" href="#" data-nav="home"><i class="fa-solid fa-house"></i> الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link-agri" href="#" data-nav="products"><i class="fa-solid fa-store"></i> سوق المنتجات</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link-agri" href="#" data-nav="map"><i class="fa-solid fa-map-location-dot"></i> الخريطة الزراعية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link-agri" href="#" data-nav="prices"><i class="fa-solid fa-chart-line"></i> مؤشر الأسعار</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link-agri" href="#" data-nav="reports"><i class="fa-solid fa-file-lines"></i> التقارير</a>
+                    </li>
+                    <li class="nav-item" id="nav-ministry-link">
+                        <a class="nav-link-agri text-success fw-bold" href="#" data-nav="ministry"><i class="fa-solid fa-gauge-high"></i> لوحة الوزارة</a>
+                    </li>
+                    <li class="nav-item" id="nav-company-link">
+                        <a class="nav-link-agri text-primary fw-bold" href="#" data-nav="company"><i class="fa-solid fa-building-wheat"></i> لوحة المنشأة</a>
+                    </li>
+                </ul>
+
+                <div class="d-flex align-items-center gap-2">
+                    <button class="btn btn-agri-primary" onclick="window.agriApp.navigate('products')">
+                        <i class="fa-solid fa-magnifying-glass me-1"></i> تصفح السوق
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Commodity Live Price Ticker -->
+    <div class="ticker-bar">
+        <div class="container d-flex align-items-center">
+            <span class="badge bg-success me-2 px-2 py-1"><i class="fa-solid fa-bolt me-1"></i> أسعار المحاصيل الحية:</span>
+            <div id="commodity-ticker" class="overflow-hidden text-truncate">
+                <!-- Injected by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main id="app-main-content">
+
+        <!-- =========================================================================
+             VIEW 1: HOME VIEW
+             ========================================================================= -->
+        <section id="view-home" class="view-section">
+            <!-- Hero Section -->
+            <div class="hero-section">
+                <div class="hero-pattern"></div>
+                <div class="container position-relative">
+                    <div class="row align-items-center">
+                        <div class="col-lg-8 mx-auto text-center">
+                            <div class="hero-badge">
+                                <i class="fa-solid fa-shield-halved text-warning"></i>
+                                <span>المنصة الرسمية المعتمدة لربط وتتبع المحاصيل الزراعية</span>
+                            </div>
+                            <h2 class="hero-title">من الإنتاج إلى السوق... نربط المنتج الزراعي بالمشتري</h2>
+                            <p class="hero-subtitle mx-auto">
+                                منصة وطنية رقمية متكاملة لربط المزارع والشركات بالأسواق والمشترين، تتبع المحاصيل، إدارة المخزون، شهادات الجودة ومؤشرات الأسعار الاسترشادية.
+                            </p>
+
+                            <!-- Smart Search Box -->
+                            <div class="hero-search-box text-start text-dark" dir="rtl">
+                                <div class="search-input-group">
+                                    <i class="fa-solid fa-magnifying-glass"></i>
+                                    <input type="text" id="hero-search-input" placeholder="ابحث عن محصول، سمسم، قمح، صمغ عربي، بصل...">
+                                </div>
+                                <div class="search-select-group">
+                                    <select id="hero-state-select">
+                                        <option value="">جميع الولايات</option>
+                                        <option value="1">ولاية القضارف</option>
+                                        <option value="2">ولاية الجزيرة</option>
+                                        <option value="4">ولاية نهر النيل</option>
+                                        <option value="5">ولاية كسلا</option>
+                                        <option value="6">ولاية شمال كردفان</option>
+                                    </select>
+                                </div>
+                                <div class="search-select-group">
+                                    <select id="hero-category-select">
+                                        <option value="">كافة التصنيفات</option>
+                                        <option value="1">حبوب وبقوليات</option>
+                                        <option value="2">محاصيل زيتية ونقدية</option>
+                                        <option value="3">صمغ وغابات</option>
+                                        <option value="4">خضروات وبستانيات</option>
+                                        <option value="5">فواكه وتمور</option>
+                                    </select>
+                                </div>
+                                <button class="btn btn-agri-primary px-4 py-2" onclick="window.agriApp.triggerHeroSearch()">
+                                    <i class="fa-solid fa-arrow-left me-1"></i> ابحث الآن
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live Statistics Banner -->
+            <div class="container stats-banner-container">
+                <div class="row g-3">
+                    <div class="col-md-4 col-lg col-sm-6">
+                        <div class="stats-card">
+                            <div class="stats-icon-wrapper stats-icon-green">
+                                <i class="fa-solid fa-tractor"></i>
+                            </div>
+                            <div>
+                                <div class="stats-value" id="stat-farms">0</div>
+                                <div class="stats-label">مزرعة مسجلة</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-lg col-sm-6">
+                        <div class="stats-card">
+                            <div class="stats-icon-wrapper stats-icon-blue">
+                                <i class="fa-solid fa-building"></i>
+                            </div>
+                            <div>
+                                <div class="stats-value" id="stat-companies">0</div>
+                                <div class="stats-label">شركة ومنشأة زراعية</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-lg col-sm-6">
+                        <div class="stats-card">
+                            <div class="stats-icon-wrapper stats-icon-amber">
+                                <i class="fa-solid fa-wheat-awn"></i>
+                            </div>
+                            <div>
+                                <div class="stats-value" id="stat-products">0</div>
+                                <div class="stats-label">منتج زراعي معتمد</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg col-sm-6">
+                        <div class="stats-card">
+                            <div class="stats-icon-wrapper stats-icon-emerald">
+                                <i class="fa-solid fa-boxes-stacked"></i>
+                            </div>
+                            <div>
+                                <div class="stats-value" id="stat-stock">0</div>
+                                <div class="stats-label">إجمالي المخزون (طن)</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg col-sm-12">
+                        <div class="stats-card">
+                            <div class="stats-icon-wrapper stats-icon-purple">
+                                <i class="fa-solid fa-map"></i>
+                            </div>
+                            <div>
+                                <div class="stats-value" id="stat-states">0</div>
+                                <div class="stats-label">ولايات مشاركة</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Approved Products Section -->
+            <div class="container py-5 mt-4">
+                <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+                    <div>
+                        <span class="badge bg-success-subtle text-success mb-1">أبرز المحاصيل</span>
+                        <h3 class="fw-bold m-0">المنتجات الزراعية المعتمدة للتداول والتصدير</h3>
+                    </div>
+                    <button class="btn btn-agri-outline" onclick="window.agriApp.navigate('products')">
+                        استعراض كافة المنتجات <i class="fa-solid fa-arrow-left ms-1"></i>
+                    </button>
+                </div>
+
+                <div class="row" id="featured-products-grid">
+                    <!-- Injected by JS -->
+                </div>
+            </div>
+
+            <!-- System Highlights / Features Grid -->
+            <div class="bg-white py-5 border-top border-bottom">
+                <div class="container">
+                    <div class="text-center max-w-700 mx-auto mb-5">
+                        <span class="badge bg-success-subtle text-success mb-2">منظومة رقمية شاملة</span>
+                        <h3 class="fw-bold">ركائز المنصة الوطنية للقطاع الزراعي</h3>
+                        <p class="text-muted">نظام متكامل يضمن الشفافية، جودة المحاصيل، استقرار الأسعار وربط سلاسل الإمداد من الحقل إلى المشتري المحلي والدولي.</p>
+                    </div>
+
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="p-4 rounded-4 border bg-light h-100 text-center">
+                                <div class="stats-icon-wrapper stats-icon-green mx-auto mb-3">
+                                    <i class="fa-solid fa-certificate"></i>
+                                </div>
+                                <h5 class="fw-bold">نظام اعتماد الجودة والمواصفات</h5>
+                                <p class="text-muted small">فحص وتوثيق شهادات الجودة والفرز حسب درجات الجودة القياسية (صادر، درجة أولى، استهلاك محلي) باشراف الوزارة.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="p-4 rounded-4 border bg-light h-100 text-center">
+                                <div class="stats-icon-wrapper stats-icon-blue mx-auto mb-3">
+                                    <i class="fa-solid fa-chart-line"></i>
+                                </div>
+                                <h5 class="fw-bold">مؤشر الأسعار والأسعار الاسترشادية</h5>
+                                <p class="text-muted small">رصد لحظي لتغيرات أسعار المحاصيل وتحديد الأسعار الاسترشادية الوطنية لمنع المضاربات وحماية المنتج والمستهلك.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="p-4 rounded-4 border bg-light h-100 text-center">
+                                <div class="stats-icon-wrapper stats-icon-amber mx-auto mb-3">
+                                    <i class="fa-solid fa-map-location-dot"></i>
+                                </div>
+                                <h5 class="fw-bold">الخريطة الجغرافية وسلاسل التوريد</h5>
+                                <p class="text-muted small">تتبع مواقع المزارع والصوامع والمخازن بدقة عبر خرائط تفاعلية لتسهيل الخدمات اللوجستية وتوزيع المحاصيل.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Call to Action Banner -->
+            <div class="container my-5">
+                <div class="p-5 rounded-4 text-white position-relative overflow-hidden" style="background: linear-gradient(135deg, #09472c, #15803d);">
+                    <div class="row align-items-center position-relative" style="z-index: 2;">
+                        <div class="col-lg-8">
+                            <h3 class="fw-bold mb-2">هل أنت صاحب مزرعة أو شركة زراعية؟</h3>
+                            <p class="text-light mb-0">انضم إلى المنصة الوطنية واعرض محاصيلك لآلاف المشترين المعتمدين والمصدرين مع توثيق شهادات الجودة والموقع الجغرافي.</p>
+                        </div>
+                        <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+                            <button class="btn btn-light btn-lg text-success fw-bold px-4 shadow" onclick="window.agriApp.switchUserRole('company')">
+                                <i class="fa-solid fa-plus-circle me-1"></i> إضافة منتجاتك الآن
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================================
+             VIEW 2: PRODUCTS MARKET VIEW (سوق المنتجات الزراعية)
+             ========================================================================= -->
+        <section id="view-products" class="view-section" style="display: none;">
+            <div class="container py-4">
+                <!-- Breadcrumb & Header -->
+                <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+                    <div>
+                        <h3 class="fw-bold m-0"><i class="fa-solid fa-store text-success me-2"></i> سوق المنتجات الزراعية</h3>
+                        <p class="text-muted small mb-0">استعراض وشراء المحاصيل المعتمدة مباشرة من الشركات والمزارع المسجلة</p>
+                    </div>
+                    <span id="products-count-badge" class="badge bg-success px-3 py-2 fs-6">0 منتج معتمد</span>
+                </div>
+
+                <div class="row g-4">
+                    <!-- Filters Sidebar -->
+                    <div class="col-lg-3">
+                        <div class="filter-panel-card sticky-top" style="top: 85px;">
+                            <div class="filter-heading">
+                                <span><i class="fa-solid fa-filter me-1 text-success"></i> تصفية المنتجات</span>
+                                <button class="btn btn-link btn-sm text-decoration-none p-0 text-muted" onclick="window.agriApp.resetFilters()">إلغاء الكل</button>
+                            </div>
+
+                            <div class="filter-group">
+                                <label><i class="fa-solid fa-magnifying-glass me-1"></i> بحث بالاسم أو المنشأة:</label>
+                                <input type="text" id="market-search-input" class="form-control form-control-sm" placeholder="اسم المحصول، الشركة..." oninput="window.agriApp.activeFilters.search = this.value; window.agriApp.applyMarketFilters();">
+                            </div>
+
+                            <div class="filter-group">
+                                <label><i class="fa-solid fa-map-pin me-1"></i> الولاية:</label>
+                                <select id="filter-state" class="form-select form-select-sm" onchange="window.agriApp.activeFilters.state_id = this.value; window.agriApp.applyMarketFilters();">
+                                    <option value="">جميع الولايات</option>
+                                    <option value="1">ولاية القضارف</option>
+                                    <option value="2">ولاية الجزيرة</option>
+                                    <option value="3">ولاية الخرطوم</option>
+                                    <option value="4">ولاية نهر النيل</option>
+                                    <option value="5">ولاية كسلا</option>
+                                    <option value="6">ولاية شمال كردفان</option>
+                                    <option value="7">ولاية سنار</option>
+                                </select>
+                            </div>
+
+                            <div class="filter-group">
+                                <label><i class="fa-solid fa-layer-group me-1"></i> تصنيف المحصول:</label>
+                                <select id="filter-category" class="form-select form-select-sm" onchange="window.agriApp.activeFilters.category_id = this.value; window.agriApp.applyMarketFilters();">
+                                    <option value="">كافة التصنيفات</option>
+                                    <option value="1">حبوب وبقوليات</option>
+                                    <option value="2">محاصيل زيتية ونقدية</option>
+                                    <option value="3">صمغ وغابات</option>
+                                    <option value="4">خضروات وبستانيات</option>
+                                    <option value="5">فواكه وتمور</option>
+                                    <option value="6">أعلاف وإنتاج حيواني</option>
+                                </select>
+                            </div>
+
+                            <div class="filter-group">
+                                <label><i class="fa-solid fa-award me-1"></i> درجة الجودة:</label>
+                                <select id="filter-quality" class="form-select form-select-sm" onchange="window.agriApp.activeFilters.quality = this.value; window.agriApp.applyMarketFilters();">
+                                    <option value="">جميع الدرجات</option>
+                                    <option value="صادر">صادر (Export Grade)</option>
+                                    <option value="درجة أولى">درجة أولى (Grade A)</option>
+                                    <option value="استهلاك محلي">استهلاك محلي</option>
+                                </select>
+                            </div>
+
+                            <div class="filter-group">
+                                <label><i class="fa-solid fa-arrow-down-wide-short me-1"></i> الترتيب حسب:</label>
+                                <select id="market-sort-select" class="form-select form-select-sm" onchange="window.agriApp.activeFilters.sort = this.value; window.agriApp.applyMarketFilters();">
+                                    <option value="latest">الأحدث إضافة</option>
+                                    <option value="price_low">السعر: من الأقل للأعلى</option>
+                                    <option value="price_high">السعر: من الأعلى للأقل</option>
+                                    <option value="quantity_high">الكمية المتوفرة: الأكبر</option>
+                                    <option value="name_asc">الاسم (أبجدياً)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Products Grid -->
+                    <div class="col-lg-9">
+                        <div class="row" id="products-market-grid">
+                            <!-- Injected by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================================
+             VIEW 3: PRODUCT DETAILS VIEW
+             ========================================================================= -->
+        <section id="view-product-details" class="view-section" style="display: none;">
+            <div class="container py-4">
+                <button class="btn btn-sm btn-outline-secondary mb-3" onclick="window.agriApp.navigate('products')">
+                    <i class="fa-solid fa-arrow-right me-1"></i> العودة لسوق المنتجات
+                </button>
+
+                <div class="row g-4">
+                    <!-- Left: Gallery & Mini Map -->
+                    <div class="col-lg-5">
+                        <div class="bg-white p-3 rounded-4 border shadow-sm mb-4">
+                            <img id="pd-img" src="" class="rounded-3 w-100" style="max-height: 380px; object-fit: cover;" alt="Product">
+                        </div>
+
+                        <!-- Mini Map Card -->
+                        <div class="bg-white p-3 rounded-4 border shadow-sm">
+                            <h6 class="fw-bold mb-2"><i class="fa-solid fa-location-dot text-danger me-1"></i> موقع المزرعة / المخزن على الخريطة:</h6>
+                            <div id="pd-mini-map" style="height: 200px; border-radius: 12px;" class="border"></div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Product Specifications -->
+                    <div class="col-lg-7">
+                        <div class="bg-white p-4 rounded-4 border shadow-sm">
+                            <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                                <div>
+                                    <span id="pd-category" class="badge bg-success-subtle text-success mb-1 fs-6">حبوب</span>
+                                    <h2 id="pd-title" class="fw-bold text-dark mb-1">-</h2>
+                                </div>
+                                <span id="pd-quality" class="quality-badge quality-export position-static">-</span>
+                            </div>
+
+                            <div class="text-muted d-flex align-items-center gap-3 mb-3 pb-3 border-bottom flex-wrap">
+                                <span><i class="fa-regular fa-building text-primary me-1"></i> <strong id="pd-company">-</strong></span>
+                                <span><i class="fa-solid fa-location-dot text-danger me-1"></i> <span id="pd-location">-</span></span>
+                                <span><i class="fa-regular fa-calendar me-1"></i> تاريخ الحصاد: <span id="pd-harvest-date">-</span></span>
+                            </div>
+
+                            <!-- Pricing box -->
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-6">
+                                    <div class="p-3 rounded-3 bg-light border">
+                                        <div class="text-muted small">السعر الحالي المعروض:</div>
+                                        <div id="pd-price" class="fs-3 fw-bold text-success">-</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="p-3 rounded-3 bg-light border">
+                                        <div class="text-muted small">السعر الاسترشادي لوزارة الزراعة:</div>
+                                        <div id="pd-ref-price" class="fs-4 fw-bold text-dark">-</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <h6 class="fw-bold">وصف المحصول والمواصفات:</h6>
+                                <p id="pd-description" class="text-muted">-</p>
+                            </div>
+
+                            <!-- Quality Certificate card -->
+                            <div class="p-3 rounded-3 border bg-light mb-4 d-flex align-items-center justify-content-between flex-wrap gap-2">
+                                <div>
+                                    <div class="fw-bold"><i class="fa-solid fa-stamp text-warning me-1"></i> شهادة الجودة والفحص: <span id="pd-cert-num">-</span></div>
+                                    <small class="text-muted"><span id="pd-cert-type">-</span> | الحالة: <span id="pd-cert-status" class="text-success fw-bold">-</span></small>
+                                </div>
+                                <span class="badge bg-success"><i class="fa-solid fa-shield-check me-1"></i> موثق بالوزارة</span>
+                            </div>
+
+                            <!-- Inventory summary -->
+                            <div class="row g-3 mb-4 text-center">
+                                <div class="col-6">
+                                    <div class="p-2 border rounded-3 bg-white">
+                                        <small class="text-muted">الكمية المتوفرة:</small>
+                                        <div id="pd-quantity" class="fw-bold text-primary fs-5">-</div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="p-2 border rounded-3 bg-white">
+                                        <small class="text-muted">المستودع والصوامع:</small>
+                                        <div id="pd-warehouse" class="fw-bold text-dark fs-6 text-truncate">-</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-agri-primary btn-lg flex-fill" onclick="window.agriApp.openQuoteModal(window.agriApp.currentProductId)">
+                                    <i class="fa-solid fa-file-invoice-dollar me-1"></i> طلب عرض سعر فوري
+                                </button>
+                                <button class="btn btn-agri-outline btn-lg" onclick="alert('يمكنك التواصل المباشر مع المورد بعد تقديم طلب عرض السعر أو عبر البريد والهاتف الموضح.')">
+                                    <i class="fa-solid fa-phone me-1"></i> التواصل مع المورد
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================================
+             VIEW 4: INTERACTIVE MAP VIEW (الخريطة الزراعية)
+             ========================================================================= -->
+        <section id="view-map" class="view-section" style="display: none;">
+            <div class="container py-4">
+                <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                    <div>
+                        <h3 class="fw-bold m-0"><i class="fa-solid fa-map-location-dot text-success me-2"></i> الخريطة الزراعية وسلاسل الإمداد</h3>
+                        <p class="text-muted small mb-0">عرض جغرافي تفاعلي للمزارع، الصوامع، المستودعات ومواقع توفر المحاصيل عبر الولايات</p>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="badge bg-success p-2"><i class="fa-solid fa-tractor me-1"></i> مزارع إنتاجية</span>
+                        <span class="badge bg-primary p-2"><i class="fa-solid fa-warehouse me-1"></i> مستودعات وصوامع</span>
+                    </div>
+                </div>
+
+                <div class="map-container-box">
+                    <div id="national-agri-map"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================================
+             VIEW 5: PRICE INDEX VIEW (مؤشر الأسعار الزراعية)
+             ========================================================================= -->
+        <section id="view-prices" class="view-section" style="display: none;">
+            <div class="container py-4">
+                <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+                    <div>
+                        <h3 class="fw-bold m-0"><i class="fa-solid fa-chart-line text-success me-2"></i> مؤشر الأسعار الزراعية الوطنية</h3>
+                        <p class="text-muted small mb-0">متابعة دقيقة لمتوسطات الأسعار والأسعار الاسترشادية المعتمدة والتغيرات اليومية</p>
+                    </div>
+                    <span class="badge bg-dark p-2"><i class="fa-solid fa-clock-rotate-left me-1"></i> تحديث لحظي للأسعار</span>
+                </div>
+
+                <!-- Price Trends Chart -->
+                <div class="bg-white p-4 rounded-4 border shadow-sm mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                        <h5 class="fw-bold m-0">حركة تغير أسعار المحاصيل الرئيسية (آخر 6 أشهر):</h5>
+                        <div class="btn-group btn-group-sm" dir="ltr">
+                            <button class="btn btn-outline-success active" onclick="window.agriApp.filterPriceChart('all')">الكل</button>
+                            <button class="btn btn-outline-success" onclick="window.agriApp.filterPriceChart('sesame')">السمسم</button>
+                            <button class="btn btn-outline-success" onclick="window.agriApp.filterPriceChart('gum')">الصمغ</button>
+                            <button class="btn btn-outline-success" onclick="window.agriApp.filterPriceChart('wheat')">القمح</button>
+                            <button class="btn btn-outline-success" onclick="window.agriApp.filterPriceChart('peanuts')">الفول</button>
+                        </div>
+                    </div>
+                    <div style="height: 320px;">
+                        <canvas id="chart-price-trends"></canvas>
+                    </div>
+                </div>
+
+                <!-- Prices Table -->
+                <div class="agri-table-card">
+                    <div class="table-responsive">
+                        <table class="table agri-table text-center align-middle">
+                            <thead>
+                                <tr>
+                                    <th>اسم المحصول</th>
+                                    <th>متوسط السعر</th>
+                                    <th>أقل سعر</th>
+                                    <th>أعلى سعر</th>
+                                    <th>السعر الاسترشادي</th>
+                                    <th>نسبة التغير</th>
+                                    <th>حالة السوق</th>
+                                    <th>تاريخ التحديث</th>
+                                </tr>
+                            </thead>
+                            <tbody id="price-index-table-body">
+                                <!-- Injected by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================================
+             VIEW 6: MINISTRY OF AGRICULTURE DASHBOARD (لوحة الوزارة)
+             ========================================================================= -->
+        <section id="view-ministry" class="view-section" style="display: none;">
+            <div class="dashboard-wrapper">
+                <!-- Sidebar -->
+                <aside class="dashboard-sidebar">
+                    <div class="sidebar-user-card">
+                        <div class="sidebar-user-avatar">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <div>
+                            <div class="fw-bold text-white small" id="user-display-name">مشرف وزارة الزراعة</div>
+                            <small class="text-success">صلاحيات الإشراف والاعتماد</small>
+                        </div>
+                    </div>
+
+                    <ul class="sidebar-menu">
+                        <li class="sidebar-menu-item active"><a href="#" onclick="window.agriApp.navigate('ministry')"><i class="fa-solid fa-gauge"></i> نظرة عامة</a></li>
+                        <li class="sidebar-menu-item"><a href="#" onclick="window.agriApp.navigate('products')"><i class="fa-solid fa-box-archive"></i> سوق المنتجات</a></li>
+                        <li class="sidebar-menu-item"><a href="#" onclick="window.agriApp.navigate('map')"><i class="fa-solid fa-map"></i> الخريطة الزراعية</a></li>
+                        <li class="sidebar-menu-item"><a href="#" onclick="window.agriApp.navigate('prices')"><i class="fa-solid fa-chart-pie"></i> مؤشر الأسعار</a></li>
+                        <li class="sidebar-menu-item"><a href="#" onclick="window.agriApp.navigate('reports')"><i class="fa-solid fa-file-invoice"></i> مركز التقارير</a></li>
+                    </ul>
+                </aside>
+
+                <!-- Dashboard Content -->
+                <div class="dashboard-content">
+                    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+                        <div>
+                            <h3 class="fw-bold m-0">لوحة تحكم وزارة الزراعة والموارد الطبيعية</h3>
+                            <p class="text-muted small mb-0">متابعة المخزون الوطني، اعتماد المنتجات والشهادات، وضبط الأسعار الاسترشادية</p>
+                        </div>
+                        <button class="btn btn-agri-primary" onclick="window.agriApp.navigate('reports')">
+                            <i class="fa-solid fa-download me-1"></i> استخراج التقارير الرسمية
+                        </button>
+                    </div>
+
+                    <!-- Summary KPI Cards -->
+                    <div class="row g-3 mb-4">
+                        <div class="col-lg-2 col-md-4 col-6">
+                            <div class="p-3 bg-white rounded-3 border shadow-sm">
+                                <div class="text-muted small">إجمالي الإنتاج</div>
+                                <div class="fs-5 fw-bold text-success" id="m-kpi-production">-</div>
+                            </div>
+                        </div>
+                        <div class="col-lg-2 col-md-4 col-6">
+                            <div class="p-3 bg-white rounded-3 border shadow-sm">
+                                <div class="text-muted small">إجمالي المخزون</div>
+                                <div class="fs-5 fw-bold text-primary" id="m-kpi-stock">-</div>
+                            </div>
+                        </div>
+                        <div class="col-lg-2 col-md-4 col-6">
+                            <div class="p-3 bg-white rounded-3 border shadow-sm">
+                                <div class="text-muted small">الشركات المسجلة</div>
+                                <div class="fs-5 fw-bold text-dark" id="m-kpi-companies">-</div>
+                            </div>
+                        </div>
+                        <div class="col-lg-2 col-md-4 col-6">
+                            <div class="p-3 bg-white rounded-3 border shadow-sm">
+                                <div class="text-muted small">المزارع المسجلة</div>
+                                <div class="fs-5 fw-bold text-dark" id="m-kpi-farms">-</div>
+                            </div>
+                        </div>
+                        <div class="col-lg-2 col-md-4 col-6">
+                            <div class="p-3 bg-white rounded-3 border shadow-sm">
+                                <div class="text-muted small">بانتظار الاعتماد</div>
+                                <div class="fs-5 fw-bold text-warning" id="m-kpi-pending">-</div>
+                            </div>
+                        </div>
+                        <div class="col-lg-2 col-md-4 col-6">
+                            <div class="p-3 bg-white rounded-3 border shadow-sm">
+                                <div class="text-muted small">إنذارات نقص المخزون</div>
+                                <div class="fs-5 fw-bold text-danger" id="m-kpi-alerts">-</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Grid -->
+                    <div class="row g-4 mb-4">
+                        <div class="col-lg-7">
+                            <div class="bg-white p-4 rounded-4 border shadow-sm h-100">
+                                <h6 class="fw-bold mb-3"><i class="fa-solid fa-chart-column text-success me-1"></i> توزيع الإنتاج والمخزون حسب الولايات (طن):</h6>
+                                <div style="height: 260px;">
+                                    <canvas id="chart-state-production"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-5">
+                            <div class="bg-white p-4 rounded-4 border shadow-sm h-100">
+                                <h6 class="fw-bold mb-3"><i class="fa-solid fa-chart-pie text-primary me-1"></i> نسبة المخزون حسب نوع المحصول:</h6>
+                                <div style="height: 260px;">
+                                    <canvas id="chart-category-stock"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pending Products Approval Workflow Table -->
+                    <div class="agri-table-card mb-4">
+                        <div class="p-3 bg-light border-bottom d-flex justify-content-between align-items-center">
+                            <h6 class="fw-bold m-0"><i class="fa-solid fa-clock-rotate-left text-warning me-1"></i> طلبات اعتماد المنتجات وشهادات الجودة المعلقة:</h6>
+                            <span class="badge bg-warning text-dark">مطلوب قرار المشرف</span>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table agri-table text-center align-middle">
+                                <thead>
+                                    <tr>
+                                        <th>المنتج</th>
+                                        <th>المنشأة</th>
+                                        <th>التصنيف</th>
+                                        <th>الكمية المعروضة</th>
+                                        <th>السعر المقترح</th>
+                                        <th>حالة الطلب</th>
+                                        <th>الإجراء</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="ministry-pending-table-body">
+                                    <!-- Injected by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Shortage Early Warning & Stock Deficit Table -->
+                    <div class="agri-table-card">
+                        <div class="p-3 bg-light border-bottom d-flex justify-content-between align-items-center">
+                            <h6 class="fw-bold m-0 text-danger"><i class="fa-solid fa-triangle-exclamation me-1"></i> نظام التنبؤ والإنذار المبكر بالنقص وتذبذب الأسعار:</h6>
+                            <span class="badge bg-danger">تنبيهات استراتيجية</span>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table agri-table text-center align-middle">
+                                <thead>
+                                    <tr>
+                                        <th>المحصول المعرض للعجز</th>
+                                        <th>الولاية</th>
+                                        <th>المخزون الحالي</th>
+                                        <th>الحد الأدنى للأمان</th>
+                                        <th>التقييم</th>
+                                        <th>الإجراء الاسترشادي</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="ministry-alerts-table-body">
+                                    <!-- Injected by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================================
+             VIEW 7: COMPANY / FARM DASHBOARD (لوحة الشركات والمزارع)
+             ========================================================================= -->
+        <section id="view-company" class="view-section" style="display: none;">
+            <div class="dashboard-wrapper">
+                <!-- Sidebar -->
+                <aside class="dashboard-sidebar">
+                    <div class="sidebar-user-card">
+                        <div class="sidebar-user-avatar">
+                            <i class="fa-solid fa-building-wheat"></i>
+                        </div>
+                        <div>
+                            <div class="fw-bold text-white small">شركة الرواد الزراعية</div>
+                            <small class="text-success">منشأة زراعية معتمدة</small>
+                        </div>
+                    </div>
+
+                    <ul class="sidebar-menu">
+                        <li class="sidebar-menu-item active"><a href="#" onclick="window.agriApp.navigate('company')"><i class="fa-solid fa-boxes-stacked"></i> منتجاتي ومخزوني</a></li>
+                        <li class="sidebar-menu-item"><a href="#" onclick="window.agriApp.openAddProductModal()"><i class="fa-solid fa-plus-circle text-warning"></i> إضافة منتج جديد</a></li>
+                        <li class="sidebar-menu-item"><a href="#" onclick="window.agriApp.navigate('products')"><i class="fa-solid fa-store"></i> تصفح السوق العام</a></li>
+                        <li class="sidebar-menu-item"><a href="#" onclick="window.agriApp.navigate('reports')"><i class="fa-solid fa-file-invoice"></i> تقارير المنشأة</a></li>
+                    </ul>
+                </aside>
+
+                <!-- Dashboard Content -->
+                <div class="dashboard-content">
+                    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+                        <div>
+                            <h3 class="fw-bold m-0">لوحة إدارة المنتجات والمخزون وطلبات الأسعار</h3>
+                            <p class="text-muted small mb-0">إدارة المحاصيل المعروضة، تحديث الكميات والأسعار، واستقبال طلبات عروض الأسعار</p>
+                        </div>
+                        <button class="btn btn-agri-primary" onclick="window.agriApp.openAddProductModal()">
+                            <i class="fa-solid fa-plus me-1"></i> إضافة منتج زراعي جديد
+                        </button>
+                    </div>
+
+                    <!-- My Products Table -->
+                    <div class="agri-table-card mb-4">
+                        <div class="p-3 bg-light border-bottom d-flex justify-content-between align-items-center">
+                            <h6 class="fw-bold m-0"><i class="fa-solid fa-wheat-awn text-success me-1"></i> قائمة المنتجات والمخزون المسجل:</h6>
+                            <span class="badge bg-primary">مباشر</span>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table agri-table text-center align-middle">
+                                <thead>
+                                    <tr>
+                                        <th>المنتج</th>
+                                        <th>درجة الجودة</th>
+                                        <th>المخزون المتوفر</th>
+                                        <th>السعر الحالي</th>
+                                        <th>حالة الاعتماد</th>
+                                        <th>الإجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="company-products-table-body">
+                                    <!-- Injected by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Received Quote Requests (RFQs) Table -->
+                    <div class="agri-table-card">
+                        <div class="p-3 bg-light border-bottom d-flex justify-content-between align-items-center">
+                            <h6 class="fw-bold m-0"><i class="fa-solid fa-envelope-open-text text-primary me-1"></i> طلبات عروض الأسعار الواردة من المشترين:</h6>
+                            <span class="badge bg-success">فرص تجارية</span>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table agri-table text-center align-middle">
+                                <thead>
+                                    <tr>
+                                        <th>المحصول المطلوب</th>
+                                        <th>اسم المشتري</th>
+                                        <th>الكمية المطلوبة</th>
+                                        <th>موقع التسليم</th>
+                                        <th>الحالة</th>
+                                        <th>الإجراء</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="company-rfqs-table-body">
+                                    <!-- Injected by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================================
+             VIEW 8: REPORTS VIEW (مركز التقارير والاستخراج)
+             ========================================================================= -->
+        <section id="view-reports" class="view-section" style="display: none;">
+            <div class="container py-4">
+                <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+                    <div>
+                        <h3 class="fw-bold m-0"><i class="fa-solid fa-file-invoice text-success me-2"></i> مركز التقارير والإحصائيات الرسمية</h3>
+                        <p class="text-muted small mb-0">توليد وتصدير التقارير بصيغ Excel/CSV وطباعة مستندات PDF المعتمدة</p>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-outline-success" onclick="window.agriApp.exportReportExcel()">
+                            <i class="fa-solid fa-file-excel me-1"></i> تصدير Excel / CSV
+                        </button>
+                        <button class="btn btn-agri-primary" onclick="window.agriApp.exportReportPDF()">
+                            <i class="fa-solid fa-print me-1"></i> تصدير / طباعة PDF
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Report Type Selector Tabs -->
+                <div class="d-flex gap-2 mb-4 flex-wrap">
+                    <button class="btn btn-agri-primary report-type-btn" data-report="inventory" onclick="window.agriApp.loadReportsPage('inventory')">
+                        <i class="fa-solid fa-boxes-stacked me-1"></i> تقرير المخزون الوطني
+                    </button>
+                    <button class="btn btn-outline-secondary report-type-btn" data-report="production" onclick="window.agriApp.loadReportsPage('production')">
+                        <i class="fa-solid fa-tractor me-1"></i> تقرير سجلات الإنتاج
+                    </button>
+                    <button class="btn btn-outline-secondary report-type-btn" data-report="prices" onclick="window.agriApp.loadReportsPage('prices')">
+                        <i class="fa-solid fa-chart-line me-1"></i> تقرير مؤشرات الأسعار
+                    </button>
+                    <button class="btn btn-outline-secondary report-type-btn" data-report="quality" onclick="window.agriApp.loadReportsPage('quality')">
+                        <i class="fa-solid fa-certificate me-1"></i> تقرير شهادات الجودة
+                    </button>
+                    <button class="btn btn-outline-secondary report-type-btn" data-report="companies" onclick="window.agriApp.loadReportsPage('companies')">
+                        <i class="fa-solid fa-building me-1"></i> دليل الشركات والمزارع
+                    </button>
+                </div>
+
+                <!-- Printable Report Sheet -->
+                <div class="bg-white p-4 rounded-4 border shadow-sm">
+                    <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom">
+                        <div>
+                            <h5 class="fw-bold m-0" id="report-title-display">تقرير المخزون الزراعي الوطني</h5>
+                            <small class="text-muted">المنصة الوطنية لتتبع وربط المنتجات الزراعية</small>
+                        </div>
+                        <div class="text-muted small">
+                            تاريخ الإصدار: <strong id="report-date-display">-</strong>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-striped text-center align-middle" id="main-report-table">
+                            <thead class="table-light" id="report-table-head">
+                                <!-- Injected by JS -->
+                            </thead>
+                            <tbody id="report-table-body">
+                                <!-- Injected by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================================================
+         MODALS & DIALOGS
+         ========================================================================= -->
+
+    <!-- Modal 1: Request Quote Modal (طلب عرض سعر) -->
+    <div id="modal-quote-request" class="custom-modal-backdrop">
+        <div class="custom-modal-content">
+            <div class="modal-header-custom">
+                <h5 class="fw-bold m-0"><i class="fa-solid fa-file-invoice-dollar text-success me-2"></i> تقديم طلب عرض سعر</h5>
+                <button class="btn-close" onclick="window.agriApp.closeCustomModal('modal-quote-request')"></button>
+            </div>
+            <form onsubmit="window.agriApp.submitQuoteRequest(event)">
+                <input type="hidden" id="rfq-product-id">
+                <div class="modal-body-custom">
+                    <div class="p-3 bg-light rounded-3 border mb-3">
+                        <div class="d-flex justify-content-between">
+                            <span>المحصول: <strong id="rfq-crop-name" class="text-success">-</strong></span>
+                            <span>المورد: <strong id="rfq-supplier-name">-</strong></span>
+                        </div>
+                        <div class="d-flex justify-content-between mt-1 small text-muted">
+                            <span>المخزون المتاح: <span id="rfq-available-stock">-</span></span>
+                            <span>السعر الحالي: <span id="rfq-price-hint">-</span></span>
+                        </div>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold">اسم المشتري / الشركة *</label>
+                            <input type="text" id="rfq-buyer-name" class="form-control" required placeholder="مثال: شركة مطاحن الغلال">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold">رقم الهاتف للتواصل *</label>
+                            <input type="tel" id="rfq-buyer-phone" class="form-control" required placeholder="+249...">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold">البريد الإلكتروني</label>
+                            <input type="email" id="rfq-buyer-email" class="form-control" placeholder="buyer@example.com">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold">الكمية المطلوبة (<span id="rfq-unit-label">طن</span>) *</label>
+                            <input type="number" id="rfq-qty" class="form-control" required min="1" placeholder="مثال: 100">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold">السعر المقترح للشراء (ج.س)</label>
+                            <input type="number" id="rfq-target-price" class="form-control" placeholder="السعر المقترح">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold">تاريخ الاستلام المستهدف</label>
+                            <input type="date" id="rfq-delivery-date" class="form-control">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label small fw-bold">موقع التسليم المطلوب</label>
+                            <input type="text" id="rfq-delivery-location" class="form-control" placeholder="مثال: صوامع بحري، الخرطوم">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label small fw-bold">ملاحظات وشروط إضافية</label>
+                            <textarea id="rfq-notes" class="form-control" rows="2" placeholder="شهادات الجودة المطلوبة، شروط التعبئة والتفريغ..."></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer-custom">
+                    <button type="button" class="btn btn-outline-secondary" onclick="window.agriApp.closeCustomModal('modal-quote-request')">إلغاء</button>
+                    <button type="submit" class="btn btn-agri-primary">إرسال الطلب للمورد</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 2: Add Product Modal (إضافة منتج) -->
+    <div id="modal-add-product" class="custom-modal-backdrop">
+        <div class="custom-modal-content" style="max-width: 750px;">
+            <div class="modal-header-custom">
+                <h5 class="fw-bold m-0"><i class="fa-solid fa-plus-circle text-success me-2"></i> إضافة منتج زراعي جديد للمنظومة</h5>
+                <button class="btn-close" onclick="window.agriApp.closeCustomModal('modal-add-product')"></button>
+            </div>
+            <form onsubmit="window.agriApp.submitNewProduct(event)">
+                <div class="modal-body-custom">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold">اسم المحصول / المنتج *</label>
+                            <input type="text" id="new-prod-name" class="form-control" required placeholder="مثال: سمسم أبيض نخب أول">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold">التصنيف الزراعي *</label>
+                            <select id="new-prod-cat" class="form-select" required>
+                                <option value="1">حبوب وبقوليات</option>
+                                <option value="2">محاصيل زيتية ونقدية</option>
+                                <option value="3">صمغ وغابات</option>
+                                <option value="4">خضروات وبستانيات</option>
+                                <option value="5">فواكه وتمور</option>
+                                <option value="6">أعلاف وإنتاج حيواني</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small fw-bold">درجة الجودة *</label>
+                            <select id="new-prod-quality" class="form-select" required>
+                                <option value="درجة أولى">درجة أولى (Grade A)</option>
+                                <option value="صادر">صادر (Export Grade)</option>
+                                <option value="استهلاك محلي">استهلاك محلي</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small fw-bold">الكمية المتوفرة *</label>
+                            <input type="number" id="new-prod-quantity" class="form-control" required min="1" placeholder="مثال: 500">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small fw-bold">الوحدة *</label>
+                            <select id="new-prod-unit" class="form-select" required>
+                                <option value="طن">طن</option>
+                                <option value="قنطار">قنطار</option>
+                                <option value="جوال">جوال</option>
+                                <option value="كجم">كجم</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold">السعر للوحدة (ج.س) *</label>
+                            <input type="number" id="new-prod-price" class="form-control" required min="1" placeholder="مثال: 2400">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold">الولاية *</label>
+                            <select id="new-prod-state" class="form-select" required>
+                                <option value="1">ولاية القضارف</option>
+                                <option value="2">ولاية الجزيرة</option>
+                                <option value="4">ولاية نهر النيل</option>
+                                <option value="5">ولاية كسلا</option>
+                                <option value="6">ولاية شمال كردفان</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold">رقم شهادة الجودة والمطابقة</label>
+                            <input type="text" id="new-prod-cert-num" class="form-control" placeholder="CERT-2026-...">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold">نوع شهادة الفحص</label>
+                            <input type="text" id="new-prod-cert-type" class="form-control" placeholder="شهادة فحص نقاوة، ISO 22000...">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold">تاريخ الحصاد</label>
+                            <input type="date" id="new-prod-harvest-date" class="form-control">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold">رابط صورة المنتج (اختياري)</label>
+                            <input type="url" id="new-prod-image" class="form-control" placeholder="https://...">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label small fw-bold">وصف المنتج والمواصفات الفنية</label>
+                            <textarea id="new-prod-desc" class="form-control" rows="2" placeholder="نسبة النقاوة، الرطوبة، الصنف..."></textarea>
+                        </div>
+
+                        <!-- Map Geolocation Picker -->
+                        <div class="col-12">
+                            <label class="form-label small fw-bold"><i class="fa-solid fa-map-pin text-danger me-1"></i> تحديد موقع المزرعة / المستودع على الخريطة:</label>
+                            <div id="new-farm-location-picker" style="height: 180px; border-radius: 10px;" class="border"></div>
+                            <div class="row g-2 mt-1">
+                                <div class="col-6">
+                                    <input type="text" id="new-prod-lat" class="form-control form-control-sm" readonly placeholder="خط العرض Latitude">
+                                </div>
+                                <div class="col-6">
+                                    <input type="text" id="new-prod-lng" class="form-control form-control-sm" readonly placeholder="خط الطول Longitude">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer-custom">
+                    <button type="button" class="btn btn-outline-secondary" onclick="window.agriApp.closeCustomModal('modal-add-product')">إلغاء</button>
+                    <button type="submit" class="btn btn-agri-primary">حفظ وإرسال للاعتماد</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 3: Reject Product Modal (رفض منتج مع ذكر السبب) -->
+    <div id="modal-reject-product" class="custom-modal-backdrop">
+        <div class="custom-modal-content">
+            <div class="modal-header-custom">
+                <h5 class="fw-bold m-0 text-danger"><i class="fa-solid fa-circle-xmark me-2"></i> رفض اعتماد المنتج</h5>
+                <button class="btn-close" onclick="window.agriApp.closeCustomModal('modal-reject-product')"></button>
+            </div>
+            <div class="modal-body-custom">
+                <input type="hidden" id="reject-product-id">
+                <p class="text-muted">أنت على وشك رفض اعتماد منتج: <strong id="reject-product-title" class="text-dark">-</strong></p>
+                <label class="form-label small fw-bold">سبب الرفض والملاحظات الإلزامية للمنشأة: *</label>
+                <textarea id="reject-reason-input" class="form-control" rows="3" required placeholder="يرجى كتابة سبب عدم المطابقة (مثال: عدم وضوح شهادة الفحص المخبري، نسبة شوائب مرتفعة...)"></textarea>
+            </div>
+            <div class="modal-footer-custom">
+                <button type="button" class="btn btn-outline-secondary" onclick="window.agriApp.closeCustomModal('modal-reject-product')">إلغاء</button>
+                <button type="button" class="btn btn-danger" onclick="window.agriApp.confirmProductRejection()">تأكيد الرفض وإشعار المنشأة</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 4: Update Reference Price Modal (تعديل السعر الاسترشادي) -->
+    <div id="modal-update-ref-price" class="custom-modal-backdrop">
+        <div class="custom-modal-content">
+            <div class="modal-header-custom">
+                <h5 class="fw-bold m-0"><i class="fa-solid fa-sliders text-success me-2"></i> تعديل السعر الاسترشادي الوطني</h5>
+                <button class="btn-close" onclick="window.agriApp.closeCustomModal('modal-update-ref-price')"></button>
+            </div>
+            <div class="modal-body-custom">
+                <input type="hidden" id="ref-crop-name">
+                <p class="text-muted">تحديد السعر الاسترشادي المعتمد من الوزارة لمحصول: <strong id="ref-crop-name-display" class="text-success">-</strong></p>
+                <div class="mb-3">
+                    <label class="form-label small fw-bold">السعر الاسترشادي الجديد (ج.س / طن): *</label>
+                    <input type="number" id="ref-price-input" class="form-control" required min="10">
+                </div>
+            </div>
+            <div class="modal-footer-custom">
+                <button type="button" class="btn btn-outline-secondary" onclick="window.agriApp.closeCustomModal('modal-update-ref-price')">إلغاء</button>
+                <button type="button" class="btn btn-agri-primary" onclick="window.agriApp.confirmRefPriceUpdate()">حفظ وتحديث المؤشر الوطني</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 5: Quick Stock Update Modal (تحديث فوري للمخزون والسعر) -->
+    <div id="modal-quick-stock" class="custom-modal-backdrop">
+        <div class="custom-modal-content">
+            <div class="modal-header-custom">
+                <h5 class="fw-bold m-0"><i class="fa-solid fa-pen-to-square text-primary me-2"></i> تحديث فوري للمخزون والسعر</h5>
+                <button class="btn-close" onclick="window.agriApp.closeCustomModal('modal-quick-stock')"></button>
+            </div>
+            <div class="modal-body-custom">
+                <input type="hidden" id="quick-prod-id">
+                <div class="mb-3">
+                    <label class="form-label small fw-bold">الكمية المتوفرة بالمخزون (طن):</label>
+                    <input type="number" id="quick-prod-qty" class="form-control" required min="0">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-bold">السعر المعروض للوحدة (ج.س):</label>
+                    <input type="number" id="quick-prod-price" class="form-control" required min="1">
+                </div>
+            </div>
+            <div class="modal-footer-custom">
+                <button type="button" class="btn btn-outline-secondary" onclick="window.agriApp.closeCustomModal('modal-quick-stock')">إلغاء</button>
+                <button type="button" class="btn btn-agri-primary" onclick="window.agriApp.submitQuickStockUpdate()">حفظ التحديثات</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 6: Respond to RFQ Modal (الرد على طلب عرض السعر) -->
+    <div id="modal-respond-rfq" class="custom-modal-backdrop">
+        <div class="custom-modal-content">
+            <div class="modal-header-custom">
+                <h5 class="fw-bold m-0"><i class="fa-solid fa-reply text-success me-2"></i> الرد على طلب عرض السعر</h5>
+                <button class="btn-close" onclick="window.agriApp.closeCustomModal('modal-respond-rfq')"></button>
+            </div>
+            <form onsubmit="window.agriApp.submitQuoteResponse(event)">
+                <input type="hidden" id="respond-rfq-id">
+                <div class="modal-body-custom">
+                    <p class="text-muted mb-2">طلب وارد من: <strong id="respond-buyer-name" class="text-dark">-</strong> بخصوص <strong id="respond-crop-qty" class="text-success">-</strong></p>
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">السعر النهائي المقترح للطن (ج.س): *</label>
+                        <input type="number" id="respond-quoted-price" class="form-control" required placeholder="السعر المقترح">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">رسالة الرد وتفاصيل التوريد: *</label>
+                        <textarea id="respond-message" class="form-control" rows="3" required placeholder="تأكيد الجاهزية للتوريد، شروط النقل، شهادات الجودة المرفقة..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer-custom">
+                    <button type="button" class="btn btn-outline-secondary" onclick="window.agriApp.closeCustomModal('modal-respond-rfq')">إلغاء</button>
+                    <button type="submit" class="btn btn-agri-primary">إرسال الرد للمشتري</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 border-top border-secondary">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                    <div class="d-flex align-items-center gap-2 justify-content-center justify-content-md-start">
+                        <i class="fa-solid fa-seedling text-success fa-lg"></i>
+                        <span class="fw-bold">المنصة الوطنية لتتبع وربط المنتجات الزراعية</span>
+                    </div>
+                    <small class="text-muted d-block mt-1">جميع الحقوق محفوظة © وزارة الزراعة والموارد الطبيعية 2026</small>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <div class="d-flex justify-content-center justify-content-md-end gap-3 small text-muted">
+                        <a href="#" class="text-muted text-decoration-none" data-nav="home">الرئيسية</a>
+                        <a href="#" class="text-muted text-decoration-none" data-nav="products">السوق</a>
+                        <a href="#" class="text-muted text-decoration-none" data-nav="map">الخريطة</a>
+                        <a href="#" class="text-muted text-decoration-none" data-nav="prices">الأسعار</a>
+                        <a href="#" class="text-muted text-decoration-none" data-nav="reports">التقارير</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Chart.js 4 -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    
+    <!-- Leaflet.js -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <!-- Platform Scripts -->
+    <script src="js/data-seed.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

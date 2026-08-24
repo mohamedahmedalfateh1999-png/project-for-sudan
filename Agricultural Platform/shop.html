@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تسوق من هنا | Silva Store - سيلفا استور</title>
+  <meta name="description" content="تصفح واشترِ أرقى العطور العالمية للرجال والنساء والنيش الفاخر بالريال السعودي مع سيلفا استور.">
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>">
+</head>
+<body>
+
+  <!-- =========================================================================
+       Header & Navigation Bar
+       ========================================================================= -->
+  <header class="header">
+    <div class="container header-container">
+      <!-- Brand Logo -->
+      <a href="index.html" class="brand-logo" aria-label="سيلفا استور - الصفحة الرئيسية">
+        <div class="logo-symbol">S</div>
+        <div class="brand-text">
+          <span class="brand-name-en">SILVA STORE</span>
+          <span class="brand-name-ar">سيلفا استور للعطور</span>
+        </div>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav class="nav-menu" id="nav-menu">
+        <a href="index.html" class="nav-link">الرئيسية</a>
+        <a href="shop.html" class="nav-link active">تسوق من هنا</a>
+        <a href="cart.html" class="nav-link">حقيبتك</a>
+      </nav>
+
+      <!-- Header Actions -->
+      <div class="header-actions">
+        <a href="cart.html" class="cart-icon-btn" aria-label="حقيبة التسوق">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-badge" id="header-cart-badge">0</span>
+        </a>
+
+        <!-- Mobile Menu Hamburger -->
+        <button type="button" class="mobile-toggle" aria-label="فتح القائمة">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       Shop Page Banner
+       ========================================================================= -->
+  <section class="page-header-banner">
+    <div class="container">
+      <span class="section-subtitle">المتجر الفاخر</span>
+      <h1>اكتشف مجموعتنا من العطور العالمية</h1>
+      <p>
+        تصفح تشكيلتنا الحصرية من أفخم دور العطور في باريس وميلانو ولندن ونيويورك بأسعارها المعتمدة بالريال السعودي.
+      </p>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       Controls Bar: Filters, Search & Sort
+       ========================================================================= -->
+  <section class="shop-controls-section">
+    <div class="container">
+      <div class="shop-controls-bar">
+        <!-- Filter Tabs -->
+        <div class="filter-tabs">
+          <button type="button" class="filter-btn active" data-filter="all">الكل</button>
+          <button type="button" class="filter-btn" data-filter="men">عطور رجالية</button>
+          <button type="button" class="filter-btn" data-filter="women">عطور نسائية</button>
+          <button type="button" class="filter-btn" data-filter="unisex">عطور للجنسين</button>
+          <button type="button" class="filter-btn" data-filter="luxury">عطور فاخرة ونيش</button>
+        </div>
+
+        <!-- Search & Sort Controls -->
+        <div class="search-sort-wrap">
+          <!-- Search Box -->
+          <div class="search-input-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="shop-search-input" placeholder="ابحث باسم العطر أو الماركة...">
+          </div>
+
+          <!-- Sort Select -->
+          <div class="sort-select-box">
+            <select id="shop-sort-select" aria-label="ترتيب المنتجات">
+              <option value="default">الترتيب الافتراضي</option>
+              <option value="price-low">السعر: من الأقل للأعلى</option>
+              <option value="price-high">السعر: من الأعلى للأقل</option>
+              <option value="rating">الأعلى تقييماً ★</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       Products Grid Section
+       ========================================================================= -->
+  <section class="shop-products-section">
+    <div class="container">
+      <!-- Dynamic Products Grid -->
+      <div id="shop-products-grid" class="products-grid">
+        <!-- Rendered via js/script.js -->
+      </div>
+
+      <!-- Pricing Disclaimer Note -->
+      <div class="shop-disclaimer">
+        ℹ️ <strong>ملاحظة هامة:</strong> الأسعار المعروضة نموذجية وتعتمد على سعة 100 مل للزجاجة وقد تختلف حسب السوق وحجم العبوة والعروض الترويجية الحالية.
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       Footer
+       ========================================================================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand Info -->
+        <div class="footer-brand-col">
+          <a href="index.html" class="brand-logo">
+            <div class="logo-symbol">S</div>
+            <div class="brand-text">
+              <span class="brand-name-en">SILVA STORE</span>
+              <span class="brand-name-ar">سيلفا استور للعطور</span>
+            </div>
+          </a>
+          <p class="footer-about-text">
+            وجهتك الأولى في الشرق الأوسط لاقتناء أفخم العطور العالمية والنيش النادرة. نضمن لك تجربة تسوق راقية وأصالة لا تضاهى.
+          </p>
+          <div class="social-links">
+            <a href="#" class="social-btn" aria-label="Twitter / X">𝕏</a>
+            <a href="#" class="social-btn" aria-label="Instagram">📸</a>
+            <a href="#" class="social-btn" aria-label="Snapchat">👻</a>
+            <a href="#" class="social-btn" aria-label="TikTok">🎵</a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-col">
+          <h4 class="footer-col-title">روابط سريعة</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="shop.html">تسوق من هنا</a></li>
+            <li><a href="cart.html">حقيبة التسوق</a></li>
+            <li><a href="index.html#importance">أهمية العطور</a></li>
+          </ul>
+        </div>
+
+        <!-- Categories -->
+        <div class="footer-col">
+          <h4 class="footer-col-title">التصنيفات</h4>
+          <ul class="footer-links">
+            <li><a href="shop.html">عطور رجالية</a></li>
+            <li><a href="shop.html">عطور نسائية</a></li>
+            <li><a href="shop.html">عطور للجنسين</a></li>
+            <li><a href="shop.html">عطور فاخرة ونيش</a></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="footer-col footer-newsletter">
+          <h4 class="footer-col-title">النشرة البريدية</h4>
+          <p>اشترك ليصلك جديد إصدارات العطور العالمية والعروض الحصرية أولاً بأول.</p>
+          <form class="newsletter-form" onsubmit="event.preventDefault(); showToast('شكرًا لاشتراكك في نشرة سيلفا استور!'); this.reset();">
+            <input type="email" placeholder="بريدك الإلكتروني..." required>
+            <button type="submit" class="btn btn-gold btn-sm">اشتراك</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Silva Store | سيلفا استور. جميع الحقوق محفوظة.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/script.js"></script>
+</body>
+</html>
