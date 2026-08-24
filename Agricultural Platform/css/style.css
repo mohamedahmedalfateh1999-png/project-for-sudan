@@ -846,6 +846,51 @@ h1, h2, h3, h4, h5, h6, .font-heading {
         padding-bottom: 15px;
     }
 }
+/* Responsive Design */
+* {
+    box-sizing: border-box;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+@media (max-width: 768px) {
+    body {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    .container {
+        width: 95%;
+        margin: auto;
+    }
+
+    nav {
+        flex-direction: column;
+    }
+
+    .content {
+        width: 100%;
+    }
+
+    .row {
+        flex-direction: column;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    h2 {
+        font-size: 24px;
+    }
+
+    p {
+        font-size: 16px;
+    }
+}
 
 /* ==========================================================================
    Responsive Adaptations
